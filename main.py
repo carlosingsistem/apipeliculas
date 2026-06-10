@@ -43,6 +43,19 @@ def get_pelicula(id):
     else:
         return jsonify({"error": "No existe la película solicitada"}), 400
 
+# Agregar una nueva película
+@app.route("/peliculas", methods=["POST"])
+def add_pelicula():
+    data = request.get_json()
+    objnew = Pelicula(
+        titulo=data["titulo"],
+        genero=data["genero"],
+        calificacion=data["calificacion"]
+    )
+    db.session.add(objnew)
+    db.session.commit()
+    return jsonify(objnew.to_dict()), 201
+
 # Iniciar la aplicación
 if __name__ == "__main__":
     with app.app_context():
