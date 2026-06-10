@@ -1,0 +1,35 @@
+from flask import Flask, request, jsonify
+from flask_sqlalchemy import SQLAlchemy
+
+app = Flask(__name__)
+
+# Configuración de la base de datos
+app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///peliculas.db"
+app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
+db = SQLAlchemy(app)
+
+# Modelo Película
+class Pelicula(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    titulo = db.Column(db.String(100), nullable=False)
+    genero = db.Column(db.String(50), nullable=False)
+    calificacion = db.Column(db.Float, nullable=False)
+
+    def to_dict(self):
+        return {
+            "id": self.id,
+            "titulo": self.titulo,
+            "genero": self.genero,
+            "calificacion": self.calificacion
+        }
+
+# Rutas
+@app.route("/")
+def home():
+    return jsonify({"message": "Bienvenido al sistema de películas...!!"})
+
+# Iniciar la aplicación
+if __name__ == "__main__":
+    with app.app_context():
+        db.create_all()
+    app.run(debug=True)
