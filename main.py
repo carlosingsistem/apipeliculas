@@ -70,6 +70,17 @@ def update_pelicula(id):
     else:
         return jsonify({"error": "No existe la película"}), 400
 
+# Eliminar una película
+@app.route("/peliculas/<int:id>", methods=["DELETE"])
+def delete_pelicula(id):
+    obj_pelicula = Pelicula.query.get(id)
+    if obj_pelicula:
+        db.session.delete(obj_pelicula)
+        db.session.commit()
+        return jsonify({"message": "Película eliminada"})
+    else:
+        return jsonify({"error": "No existe la película"}), 400
+
 # Iniciar la aplicación
 if __name__ == "__main__":
     with app.app_context():
