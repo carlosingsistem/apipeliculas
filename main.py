@@ -56,6 +56,20 @@ def add_pelicula():
     db.session.commit()
     return jsonify(objnew.to_dict()), 201
 
+# Actualizar una película
+@app.route("/peliculas/<int:id>", methods=["PUT"])
+def update_pelicula(id):
+    data = request.get_json()
+    obj_pelicula = Pelicula.query.get(id)
+    if obj_pelicula:
+        obj_pelicula.titulo = data.get("titulo", obj_pelicula.titulo)
+        obj_pelicula.genero = data.get("genero", obj_pelicula.genero)
+        obj_pelicula.calificacion = data.get("calificacion", obj_pelicula.calificacion)
+        db.session.commit()
+        return jsonify(obj_pelicula.to_dict())
+    else:
+        return jsonify({"error": "No existe la película"}), 400
+
 # Iniciar la aplicación
 if __name__ == "__main__":
     with app.app_context():
