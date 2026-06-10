@@ -34,6 +34,15 @@ def get_peliculas():
     peliculas = Pelicula.query.all()
     return jsonify([p.to_dict() for p in peliculas])
 
+# Obtener una película por id
+@app.route("/peliculas/<int:id>", methods=["GET"])
+def get_pelicula(id):
+    obj_pelicula = Pelicula.query.get(id)
+    if obj_pelicula:
+        return jsonify(obj_pelicula.to_dict())
+    else:
+        return jsonify({"error": "No existe la película solicitada"}), 400
+
 # Iniciar la aplicación
 if __name__ == "__main__":
     with app.app_context():
