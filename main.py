@@ -28,6 +28,12 @@ class Pelicula(db.Model):
 def home():
     return jsonify({"message": "Bienvenido al sistema de películas...!!"})
 
+# Obtener lista de películas
+@app.route("/peliculas", methods=["GET"])
+def get_peliculas():
+    peliculas = Pelicula.query.all()
+    return jsonify([p.to_dict() for p in peliculas])
+
 # Iniciar la aplicación
 if __name__ == "__main__":
     with app.app_context():
